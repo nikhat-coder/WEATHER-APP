@@ -81,32 +81,36 @@
       let cityLower = city.toLowerCase();
       let temp, condition, icon;
 
-      // ✅ same temp store
+      // ✅ Already stored
       if (storedWeather[cityLower]) {
         temp = storedWeather[cityLower].temp;
         condition = storedWeather[cityLower].condition;
         icon = storedWeather[cityLower].icon;
       } else {
 
-        // 🎯 realistic temp generate
-        temp = Math.floor(Math.random() * 25) + 10; // 10°C to 35°C
-
-        // 🌦️ condition logic
-        if (temp < 20) {
+        // 🌍 Smart city-based logic
+        if (["shimla","manali","leh","srinagar","kashmir","new york","london","toronto","moscow"].includes(cityLower)) {
+          temp = 5;
           condition = "Winter";
           icon = "❄️";
-        } else if (temp >= 20 && temp < 25) {
+        }
+        else if (["mumbai","kolkata","chennai","bangalore","assam"].includes(cityLower)) {
+          temp = 24;
           condition = "Rainy";
           icon = "🌧️";
-        } else if (temp >= 25 && temp <= 30) {
-          condition = "Normal";
-          icon = "🌤️";
-        } else {
+        }
+        else if (["delhi","patna","jaipur","ahmedabad","lucknow"].includes(cityLower)) {
+          temp = 32;
           condition = "Summer";
           icon = "☀️";
         }
+        else {
+          temp = 26;
+          condition = "Normal";
+          icon = "🌤️";
+        }
 
-        // 💾 save data
+        // 💾 Store same result
         storedWeather[cityLower] = {
           temp: temp,
           condition: condition,
@@ -114,7 +118,7 @@
         };
       }
 
-      // ✅ show output
+      // ✅ Show result
       document.getElementById("icon").innerText = icon;
 
       document.getElementById("result").innerText =
