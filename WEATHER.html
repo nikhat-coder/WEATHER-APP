@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Weather App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+      margin-top: 100px;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 25px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 320px;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 80%;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: orange;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    h2 {
+      margin-top: 15px;
+      white-space: pre-line;
+    }
+
+    .icon {
+      font-size: 50px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>🌦️ Smart Weather App</h1>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <br>
+
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="icon" id="icon"></div>
+    <h2 id="result"></h2>
+  </div>
+
+  <script>
+    let storedWeather = {};
+
+    function getWeather() {
+
+      let city = document.getElementById("city").value.trim();
+
+      if (city === "") {
+        document.getElementById("result").innerText = "Please enter city ❗";
+        document.getElementById("icon").innerText = "";
+        return;
+      }
+
+      let cityLower = city.toLowerCase();
+      let temp, condition, icon;
+
+      // ✅ same temp store
+      if (storedWeather[cityLower]) {
+        temp = storedWeather[cityLower].temp;
+        condition = storedWeather[cityLower].condition;
+        icon = storedWeather[cityLower].icon;
+      } else {
+
+        // 🎯 realistic temp generate
+        temp = Math.floor(Math.random() * 25) + 10; // 10°C to 35°C
+
+        // 🌦️ condition logic
+        if (temp < 20) {
+          condition = "Winter";
+          icon = "❄️";
+        } else if (temp >= 20 && temp < 25) {
+          condition = "Rainy";
+          icon = "🌧️";
+        } else if (temp >= 25 && temp <= 30) {
+          condition = "Normal";
+          icon = "🌤️";
+        } else {
+          condition = "Summer";
+          icon = "☀️";
+        }
+
+        // 💾 save data
+        storedWeather[cityLower] = {
+          temp: temp,
+          condition: condition,
+          icon: icon
+        };
+      }
+
+      // ✅ show output
+      document.getElementById("icon").innerText = icon;
+
+      document.getElementById("result").innerText =
+        `📍 ${city}
+🌡️ Temperature: ${temp}°C
+🌍 Condition: ${condition}`;
+    }
+  </script>
+
+</body>
+</html>
